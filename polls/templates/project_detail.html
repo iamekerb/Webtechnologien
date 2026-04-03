@@ -1,0 +1,21 @@
+{% load static %}
+<article class="container project-detail">
+  <div class="pico">
+    <img alt="Bild zu {{ project.name }}"
+         src="{% static 'polls/project/'|add:project.name|add:'.png' %}">
+  </div>
+
+  <h1>{{ project.name }}</h1>
+
+  <p>{{ project.description|linebreaks }}</p>
+
+  {% if project.url %}
+      <p>
+        <a href="{{ project.url }}" target="_blank" rel="noopener">
+          Zum Projekt ↗
+        </a>
+      </p>
+  {% endif %}
+
+  <a href="{% url 'projects' %}">← zurück zur Übersicht</a>
+</article>

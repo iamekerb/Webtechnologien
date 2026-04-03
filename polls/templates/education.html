@@ -1,0 +1,23 @@
+<article class="container">
+    {% for edu in educations %}
+        <section class="row">
+            <div class="timespan">
+                {{ edu.start_date|date:"Y" }} -
+                {% if edu.end_date %}
+                    {{ edu.end_date|date:"Y" }}
+                {% endif %}
+            </div>
+            <div class="ico">
+                <div class="entry-dot"></div>
+                <img alt="Logo of {{ edu.institution_name }}" src="/static/polls/education/{{ edu.institution_name }}.png"/>
+            </div>
+
+            <div class="desc">
+                <h1>{{ edu.institution_name }}</h1>
+                <h2 class="h2about">{{ edu.degree }}</h2>
+
+                {{ edu.description }}
+            </div>
+        </section>
+    {% endfor %}
+</article>

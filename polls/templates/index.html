@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Boran Eker</title>
+
+  <!-- Haupt-CSS -->
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <ul>
+      <li><a href="/">About</a></li>
+      <li><a href="/experience/">Experience</a></li>
+      <li><a href="/education/">Education</a></li>
+      <li><a href="/projects/">Projects</a></li>
+      <li><a href="/search/">Search</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header mit Bild-Hintergrund -->
+  <header class="image-header">
+    <div id="dhead" class="container">
+      <div class="row">
+        <div id="dpic">
+          <img alt="Portrait of Boran Eker" src="/static/polls/me.jpg" />
+        </div>
+        <div id="ddesc">
+          <h1>Boran Eker</h1>
+          <h2>Data Science Student</h2>
+          <div>
+            <a href="https://github.com/iamekerb" target="_blank"><img alt="Github Icon" src="/static/polls/github.png" class="iico" /></a>
+            <a href="https://www.linkedin.com/in/boraneker/" target="_blank"><img alt="LinkedIn Icon" src="/static/polls/linkedin.png" class="iico" /></a>
+            <a href="mailto:boran.eker@students.fhnw.ch"><img alt="E-Mail Icon" src="/static/polls/mail.png" class="iico" /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <hr>
+
+  <main>
+    {% include subpage %}
+  </main>
+
+  <hr>
+
+  <footer>
+    © 2025 Boran Eker · WET.
+  </footer>
+
+  <script>
+    // aktiven Menüpunkt setzen
+    const path = window.location.pathname;
+    const segments = path.split('/').filter(Boolean);
+    const page = segments.length ? segments[0].toLowerCase() : 'about';
+    document.querySelectorAll('.navbar a').forEach(link => {
+      const href = link.getAttribute('href').replace(/^\/|\/$/g, '').toLowerCase() || 'about';
+      if (href === page) link.classList.add('active');
+    });
+  </script>
+</body>
+</html>

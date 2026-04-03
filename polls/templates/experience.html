@@ -1,0 +1,23 @@
+<article class="container">
+    {% for exp in experiences %}
+        <section class="row">
+            <div class="timespan">
+                {{ exp.start_date|date:"Y" }} -
+                {% if exp.end_date %}
+                    {{ exp.end_date|date:"Y" }}
+                {% endif %}
+            </div>
+            <div class="ico">
+                <div class="entry-dot"></div>
+                <img alt="Logo of {{ exp.company_name }}" src="/static/polls/experience/{{ exp.company_name }}.png"/>
+            </div>
+
+            <div class="desc">
+                <h1>{{ exp.company_name }}</h1>
+                <h2>{{ exp.role }}</h2>
+
+                {{ exp.description }}
+            </div>
+        </section>
+    {% endfor %}
+</article>

@@ -1,0 +1,455 @@
+/* === Flexbox Layout für Sticky Footer === */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--fuji-sky);
+    font-family: "Quicksand", sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--fuji-dark);
+}
+
+/* Der Hauptbereich dehnt sich aus und schiebt den Footer nach unten */
+main, .content-wrapper {
+    flex: 1;
+}
+
+/* === Fuji Style Palette === */
+:root {
+    --fuji-sky: #87ceeb;
+    --fuji-blossom: #fcd6e0;
+    --fuji-snow: #ffffff;
+    --fuji-dark: #1c2e4a;
+}
+
+/* === Layout Helpers === */
+.container {
+    margin: 0 auto;
+    padding: 0 15px;
+    max-width: 970px; /* desktop width */
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px; /* großzügiger, konsistenter Abstand */
+}
+
+/* === Header === */
+.image-header {
+    background: url("/static/polls/Fuji.png") center/cover no-repeat;
+    padding: 60px 20px;
+    color: var(--fuji-snow);
+}
+
+#dhead {
+    margin: 20px 0 0;
+    text-align: center;
+    color: var(--fuji-dark);
+}
+
+/* Image + Description side-by-side */
+#dpic {
+    grid-column: span 6;
+    display: flex; /* sorgt für saubere Zentrierung */
+    justify-content: flex-end;
+    align-items: center;
+}
+
+#ddesc {
+    grid-column: span 6;
+    padding: 40px 0 0 10px; /* dichter ans Bild */
+    color: var(--fuji-dark);
+}
+
+#dpic img {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+}
+
+/* Responsive header stacking */
+@media (max-width: 991px) {
+    #dpic, #ddesc {
+        grid-column: span 12;
+        text-align: center;
+        padding: 0;
+    }
+    #ddesc {
+        padding-top: 20px;
+    }
+}
+
+/* === Typography === */
+h1 {
+    font-size: 2.375rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+h2 {
+    font-size: 1.25rem;
+    font-style: italic;
+    color: #eee;
+    margin: 5px 0 10px;
+}
+
+p {
+    margin: 0 0 24px;
+}
+
+.h2about {
+    margin-bottom: 3px;
+    max-width: 400px;
+}
+
+/* === Icons & Misc === */
+.iico {
+    width: 40px;
+    height: 40px;
+}
+
+#demail {
+    display: none;
+}
+
+/* === Divider === */
+hr {
+    border: none;
+    border-bottom: 1px solid #ccc;
+    margin: 32px 0;
+}
+
+/* === Timeline Entries === */
+.ico {
+    grid-column: span 1;
+    border-left: 2px solid #cfcfcf;
+    position: relative;
+}
+
+.ico img {
+    width: 100%;
+    max-width: 80px;
+    border-radius: 4px;
+    margin-left: 10px;
+}
+
+.entry-dot {
+    position: absolute;
+    top: 0;
+    left: -8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--fuji-blossom);
+}
+
+.desc {
+    grid-column: span 10;
+    font-size: 17px;
+    padding: 0 0 20px 20px;
+}
+
+.timespan {
+    grid-column: span 1;
+    font-size: 14px;
+    text-align: right;
+    color: #bbb;
+    padding-right: 5px;
+}
+
+/* === Section Titles === */
+.ctitle {
+    font-size: 2.25rem;
+    margin: 40px 0 24px;
+}
+
+/* === Featured Talks === */
+#featured-talks .row {
+    gap: 10px;
+    padding-bottom: 30px;
+}
+
+.card {
+    grid-column: span 3;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 8px 8px 12px;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 4px;
+}
+
+.cdesc {
+    height: 30px;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .cdesc {
+        font-size: 14px;
+    }
+}
+
+/* === Projects === */
+#pet-projects .row {
+    gap: 10px;
+}
+
+.project {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+    color: var(--fuji-dark); /* einheitliche Linkfarbe */
+}
+
+/* Link-Styling in Projekt-Liste */
+.project-link,
+.project-link:visited {
+    display: block;
+    color: inherit; /* übernimmt --fuji-dark */
+    text-decoration: none; /* Unterstreichung entfernen */
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+.pico {
+    flex: 0 0 80px;
+}
+
+.pico img {
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid #999;
+}
+
+/* === Publications === */
+.pub {
+    font-size: 14px;
+    border-left: 4px solid #aaa;
+    padding: 2px 0 2px 10px;
+    margin-bottom: 10px;
+}
+
+.pub-title {
+    color: #333;
+}
+
+.pub-venue {
+    color: #090;
+}
+
+.pub-authors {
+    color: #900;
+    display: block;
+}
+
+/* === Tag List === */
+.tul {
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.til {
+    display: inline-block;
+    padding: 3px 15px;
+    margin-bottom: 5px;
+}
+
+.tilb {
+    border-right: 1px solid #ccc;
+}
+
+.nodot {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* === Navigation Bar === */
+.navbar {
+    background: var(--fuji-dark);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    text-align: center;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar li {
+    float: left;
+    width: 125px;
+}
+
+.navbar a {
+    display: block;
+    color: var(--fuji-snow);
+    padding: 14px 0;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.navbar a:hover {
+    background: var(--fuji-blossom);
+    color: var(--fuji-dark);
+}
+
+/* === Search Form === */
+#searchFormWrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+    margin: 40px auto;
+    max-width: 1100px;
+}
+
+#searchForm {
+    flex: 1 1 400px;
+    min-width: 300px;
+    background: #fff;
+    padding: 24px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.search-tips {
+    flex: 1 1 250px;
+    background: #fff;
+    padding: 24px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--fuji-dark);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--fuji-dark);
+    font-size: 14px;
+}
+
+input[type="text"], select {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus, select:focus {
+    border-color: var(--fuji-dark);
+    outline: none;
+}
+
+select[multiple] {
+    height: auto;
+}
+
+button {
+    font-size: 16px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    transition: background 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+}
+
+button[type="submit"] {
+    background: var(--fuji-dark);
+    color: var(--fuji-snow);
+    border: none;
+    margin-right: 10px;
+}
+
+button[type="submit"]:hover {
+    background: var(--fuji-blossom);
+    color: var(--fuji-dark);
+}
+
+button[type="button"] {
+    background: transparent;
+    border: 2px solid var(--fuji-dark);
+    color: var(--fuji-dark);
+}
+
+button[type="button"]:hover {
+    background: var(--fuji-dark);
+    color: var(--fuji-snow);
+}
+
+/* === Search Results === */
+.search-result-separator {
+    margin: 24px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+/* === Images & Floats === */
+.bildtext {
+    flex: 0 0 30%;
+    margin-right: 20px;
+}
+
+.float-image {
+    width: 100%;
+}
+
+/* === Detail Page Images === */
+.project-detail img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+/* === Responsive Tweaks === */
+@media (max-width: 768px) {
+    #searchFormWrapper {
+        flex-direction: column;
+    }
+    #searchForm, .search-tips {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+
+/* === Buttons: keep colors consistent === */
+button {
+    transition: none;
+}
+
+button[type="submit"]:hover,
+button[type="button"]:hover {
+    background: inherit;
+    color: inherit;
+}
+
+/* Header-Row mit vertikaler Ausrichtung + engerem Spaltmass */
+.image-header .row {
+    gap: 8px;
+    align-items: center;
+}

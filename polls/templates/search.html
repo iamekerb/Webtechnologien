@@ -1,0 +1,69 @@
+<article class="container">
+  <div id="searchFormWrapper">
+    <form id="searchForm" method="get" action="/search/">
+      <section class="form-group">
+        <label for="query">Query:</label>
+        <input
+          type="text"
+          id="query"
+          name="query"
+          placeholder="Enter your query"
+          value="{{ request.GET.query|default_if_none:'' }}"
+        >
+      </section>
+
+      <section class="form-group">
+        <label for="tag">Select Tags:</label>
+        <select name="tags[]" id="tag" multiple>
+          {% for tag in tags %}
+            <option value="{{ tag.name }}" {% if tag.name in selected_tags %}selected{% endif %}>
+              {{ tag.name }}
+            </option>
+          {% endfor %}
+        </select>
+      </section>
+
+      <section class="form-group">
+        <label for="category">Choose a Category:</label>
+        <select name="category" id="category">
+          <option value="">Any</option>
+          <option value="Skills" {% if selected_category == "Skills" %}selected{% endif %}>Skills</option>
+          <option value="WorkExperience" {% if selected_category == "WorkExperience" %}selected{% endif %}>Work Experience</option>
+          <option value="Project" {% if selected_category == "Project" %}selected{% endif %}>Projects</option>
+          <option value="Education" {% if selected_category == "Education" %}selected{% endif %}>Education</option>
+          <option value="Certification" {% if selected_category == "Certification" %}selected{% endif %}>Certification</option>
+        </select>
+      </section>
+
+      <button type="submit">Search</button>
+      <button type="button" onclick="window.location.href='/search/'">Clear</button>
+    </form>
+
+    <aside class="search-tips">
+      <h3>💡 Tipps zur Suche</h3>
+      <ul>
+        <li>Du kannst mehrere Tags gleichzeitig auswählen.</li>
+        <li>Du kannst Stichworte wie <strong>Project</strong>, <strong>FHNW</strong>, etc. eingeben.</li>
+        <li>„Any“ zeigt alle Kategorien an.</li>
+      </ul>
+    </aside>
+  </div>
+
+  <section>
+    <div class="search-result-separator"></div>
+
+    {% if experiences %}
+      {% include "experience.html" %}
+      <div class="search-result-separator"></div>
+    {% endif %}
+
+    {% if educations %}
+      {% include "education.html" %}
+      <div class="search-result-separator"></div>
+    {% endif %}
+
+    {% if projects %}
+      {% include "projects.html" %}
+    {% endif %}
+  </section>
+</article>

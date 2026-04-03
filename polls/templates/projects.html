@@ -1,0 +1,16 @@
+{% load static %}
+<article id="pet-projects" class="container">
+  {% for project in projects %}
+    <a href="{% url 'project_detail' project.id %}" class="project-link">
+      <section class="project">
+        <div class="pico">
+          <img alt="Bild zu {{ project.name }}"
+               src="{% static 'polls/project/'|add:project.name|add:'.png' %}">
+        </div>
+        <h1>{{ project.name }}</h1>
+      </section>
+    </a>
+  {% empty %}
+      <p>Noch keine Projekte vorhanden.</p>
+  {% endfor %}
+</article>

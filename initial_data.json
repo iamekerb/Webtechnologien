@@ -1,0 +1,173 @@
+[
+  {
+    "model": "polls.workexperience",
+    "pk": 1,
+    "fields": {
+      "company_name": "Eniwa AG",
+      "role": "Internship in Data Analytics & Engineering",
+      "start_date": "2025-07-01",
+      "description": "I will complete my upcoming internship at this company, where I will be working 60% in the field of Data Engineering and Analytics.",
+      "tags": [
+        1,
+        2,
+        7
+      ]
+    }
+  },
+  {
+    "model": "polls.workexperience",
+    "pk": 2,
+    "fields": {
+      "company_name": "Code Camp Switzerland AG",
+      "role": "Head Teacher",
+      "start_date": "2023-12-01",
+      "end_date": "2025-05-01",
+      "description": "At this company, I worked as the head teacher, leading classes for children. I was able to teach various programming languages to students who had registered for the camp.",
+      "tags": [
+        1,
+        2,
+        8
+      ]
+    }
+  },
+  {
+    "model": "polls.workexperience",
+    "pk": 3,
+    "fields": {
+      "company_name": "4insiders",
+      "role": "Allrounder",
+      "start_date": "2017-08-01",
+      "end_date": "2021-08-01",
+      "description": "At this temp agency, I worked on various construction-related tasks. After completing my military service, I wanted to earn some money before starting my studies.",
+      "tags": [
+        5,
+        6
+      ]
+    }
+  },
+  {
+    "model": "polls.workexperience",
+    "pk": 4,
+    "fields": {
+      "company_name": "Balmer AG",
+      "role": "Carpenter (Furniture and Construction)",
+      "start_date": "2017-08-01",
+      "end_date": "2021-08-01",
+      "description": "At this company, I completed my apprenticeship as a furniture and construction carpenter, working with various building materials and specializing in all aspects of wood processing.",
+      "tags": [
+        5,
+        6
+      ]
+    }
+  },
+  {
+    "model": "polls.education",
+    "pk": 1,
+    "fields": {
+      "institution_name": "University of Applied Sciences and Arts Northwestern Switzerland FHNW",
+      "degree": "BSc, Data Science",
+      "description": "Engrossed in a curriculum that merges theoretical knowledge with practical applications. This program is equipping me with a robust foundation in data analytics, machine learning, and artificial intelligence.",
+      "start_date": "2023-09-01",
+      "tags": [
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "model": "polls.education",
+    "pk": 2,
+    "fields": {
+      "institution_name": "GIBS Solothurn",
+      "degree": "Vocational Maturity Certificate",
+      "description": "I earned the Swiss Vocational Maturity Certificate in Technology in one year, providing advanced general education with a technical specialization.",
+      "start_date": "2021-08-01",
+      "end_date": "2022-08-01",
+      "tags": [
+        8
+      ]
+    }
+  },
+  {
+    "model": "polls.project",
+    "pk": 1,
+    "fields": {
+      "name": "Climate Data Challenge",
+      "description": "I developed an interactive dashboard and a data story for the Alpine region, analyzing future precipitation and flood risks based on climate scenario data. The project aimed to raise public awareness of climate change impacts using communication tools.",
+      "tags": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "model": "polls.project",
+    "pk": 2,
+    "fields": {
+      "name": "Parcandi",
+      "description": "As part of a group project with Parcandi, I conducted a data analysis to support the development of a predictive model that allows smart overbooking of parking spaces based on user behavior and demand forecasting.",
+      "tags": [
+        3,
+        7
+      ]
+    }
+  },
+  {
+    "model": "polls.tag",
+    "pk": 1,
+    "fields": {
+      "name": "Frontend Development"
+    }
+  },
+  {
+    "model": "polls.tag",
+    "pk": 2,
+    "fields": {
+      "name": "Backend Development"
+    }
+  },
+  {
+    "model": "polls.tag",
+    "pk": 3,
+    "fields": {
+      "name": "Data Science"
+    }
+  },
+  {
+    "model": "polls.tag",
+    "pk": 4,
+    "fields": {
+      "name": "Machine Learning"
+    }
+  },
+  {
+    "model": "polls.tag",
+    "pk": 5,
+    "fields": {
+      "name": "Manual-work"
+    }
+  },
+  {
+    "model": "polls.tag",
+    "pk": 6,
+    "fields": {
+      "name": "Craftsmanship"
+    }
+  },
+  {
+    "model": "polls.tag",
+    "pk": 7,
+    "fields": {
+      "name": "Database Management"
+    }
+  },
+  {
+    "model": "polls.tag",
+    "pk": 8,
+    "fields": {
+      "name": "Education"
+    }
+  }
+]
